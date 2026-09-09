@@ -1,0 +1,79 @@
+% Діаграма C4, рівень 2 (Containers)
+% Компіляція: xelatex c4-containers.tex  (виконувати з каталогу assets/)
+\documentclass[border=6pt]{standalone}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\tikzset{
+    cont/.style={
+        draw, thick, rounded corners=3pt, align=center, font=\scriptsize,
+        text width=3.4cm, minimum height=1.55cm, inner sep=4pt, fill=black!3
+    },
+    ext/.style={
+        draw, thick, dashed, rounded corners=3pt, align=center, font=\scriptsize,
+        text width=3.4cm, minimum height=1.15cm, inner sep=4pt, fill=black!8
+    },
+    store/.style={
+        draw, thick, align=center, font=\scriptsize,
+        text width=3.4cm, minimum height=1.25cm, inner sep=4pt, fill=black!6
+    },
+    boundary/.style={draw, thick, dash pattern=on 3pt off 2pt, rounded corners=3pt},
+    flow/.style={semithick, -{Latex[length=2.2mm]}},
+    biflow/.style={semithick, {Latex[length=2.2mm]}-{Latex[length=2.2mm]}},
+    lbl/.style={font=\tiny\itshape, fill=white, inner sep=1.2pt}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ---------- зовнішні системи та користувачі ----------
+\node[ext] (meteo) at (2.8,0)  {\textbf{Служба метеопрогнозу}\\зовнішній сервіс};
+\node[ext] (iot)   at (8.5,0)  {\textbf{Мережа IoT-вузлів}\\Tank Toad, ґрунтові датчики};
+\node[ext] (user)  at (14.2,0) {\textbf{Користувач}\\агроном, оператор, дослідник};
+
+% ---------- межа системи ----------
+\draw[boundary] (0.35,-1.45) rectangle (16.95,-11.15);
+\node[font=\scriptsize\itshape, anchor=north west] at (0.50,-1.55)
+     {Система «Цифровий двійник ґрунту»};
+
+% ---------- контейнери ----------
+\node[cont] (gw)    at (8.5,-2.85)  {\textbf{IoT-шлюз}\\\textit{[Go / Node.js]}\\ приймання, розпізнавання протоколу, нормалізація};
+\node[cont] (api)   at (14.2,-2.85) {\textbf{Сервіс подання}\\\textit{[REST, SPA]}\\ агрегований інтерфейс, карти розподілу};
+
+\node[cont] (broker) at (8.5,-5.35)  {\textbf{Брокер повідомлень}\\\textit{[Kafka / RabbitMQ]}\\ теми телеметрії, черга завдань};
+\node[cont] (dev)    at (14.2,-5.35) {\textbf{Сервіс керування пристроями}\\\textit{[Go]}\\ реєстр вузлів, автомат команд};
+
+\node[cont] (cond)  at (2.8,-7.85)  {\textbf{Сервіс підготовки умов}\\\textit{[Python]}\\ початкові та крайові умови};
+\node[cont] (solver) at (8.5,-7.85) {\textbf{Обчислювальний мікросервіс}\\\textit{[Python, FastAPI, NumPy]}\\ ядро NanoSurface};
+\node[cont] (calib) at (14.2,-7.85) {\textbf{Сервіс калібрування}\\\textit{[Python, SciPy]}\\ нев'язка, обернена задача};
+
+% ---------- сховища ----------
+\node[store] (tsdb) at (2.8,-10.25)  {\textbf{Сховище часових рядів}\\\textit{[TimescaleDB]}};
+\node[store] (obj)  at (8.5,-10.25)  {\textbf{Об'єктне сховище}\\\textit{[S3-сумісне]}};
+\node[store] (rdb)  at (14.2,-10.25) {\textbf{Реляційна БД}\\\textit{[PostgreSQL + PostGIS]}};
+
+% ---------- потоки ----------
+\draw[flow] (iot) -- (gw)   node[lbl, midway] {MQTT, супутник};
+\draw[flow] (user) -- (api) node[lbl, midway] {HTTPS};
+\draw[flow] (meteo) -- (cond) node[lbl, pos=0.62] {HTTPS};
+
+\draw[flow] (gw) -- (broker) node[lbl, midway] {MeasurementIngested};
+\draw[biflow] (broker) -- (dev) node[lbl, midway] {команди};
+\draw[biflow] (broker) -- (solver) node[lbl, midway] {завдання / результат};
+\draw[biflow] (broker.south west) -- (cond.north east)
+      node[lbl, midway] {події};
+\draw[biflow] (broker.south east) -- (calib.north west)
+      node[lbl, midway] {коефіцієнти};
+
+\draw[flow] (cond) -- (tsdb);
+\draw[flow] (solver) -- (obj);
+\draw[flow] (calib) -- (rdb);
+\draw[flow] (api.east) -- (16.50,-2.85) -- (16.50,-10.25) -- (rdb.east);
+\node[lbl, rotate=90] at (16.50,-6.55) {читання проєкцій};
+
+\end{tikzpicture}
+\end{document}

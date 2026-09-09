@@ -1,0 +1,89 @@
+% Діаграма варіантів використання (UML Use Case)
+% Компіляція: xelatex uc-diagram.tex  (виконувати з каталогу assets/)
+\documentclass[border=6pt]{standalone}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, shapes.geometric}
+
+\tikzset{
+    uc/.style={
+        draw, thick, ellipse, align=center, font=\footnotesize,
+        minimum width=6.2cm, minimum height=1.0cm, inner sep=1pt
+    },
+    boundary/.style={draw, thick, rounded corners=2pt},
+    assoc/.style={semithick},
+    dep/.style={semithick, dashed, -{Latex[length=2.2mm]}},
+    gener/.style={semithick, -{Triangle[open, length=3.2mm, width=3.2mm]}},
+    stereo/.style={font=\scriptsize\itshape, inner sep=1pt},
+    alabel/.style={font=\scriptsize, align=center},
+    actor/.pic={
+        \draw[semithick] (0,0) circle (0.19);
+        \draw[semithick] (0,-0.19) -- (0,-0.78);
+        \draw[semithick] (-0.32,-0.40) -- (0.32,-0.40);
+        \draw[semithick] (0,-0.78) -- (-0.27,-1.22);
+        \draw[semithick] (0,-0.78) -- (0.27,-1.22);
+    }
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ---------- межа системи ----------
+\draw[boundary] (4.20,0.55) rectangle (11.70,-14.55);
+\node[font=\small\bfseries, align=center] at (7.95,-0.15)
+     {Інформаційно-аналітична система\\«Цифровий двійник ґрунту»};
+
+% ---------- варіанти використання ----------
+\node[uc] (u1) at (7.95,-1.70) {Прийняти пакет телеметрії};
+\node[uc] (u2) at (7.95,-3.20) {Валідувати та зберегти вимірювання};
+\node[uc] (u3) at (7.95,-4.70) {Надіслати команду вузлу};
+\node[uc] (u4) at (7.95,-6.20) {Отримати сповіщення про розряд вузла};
+\node[uc] (u5) at (7.95,-7.70) {Сформувати умови однозначності};
+\node[uc] (u6) at (7.95,-9.20) {Виконати розрахунок стану ґрунту};
+\node[uc] (u7) at (7.95,-10.70) {Уточнити коефіцієнти моделі};
+\node[uc] (u8) at (7.95,-12.20) {Побудувати прогноз за сценарієм};
+\node[uc] (u9) at (7.95,-13.70) {Переглянути поле вологості};
+
+% ---------- зв'язки include / extend ----------
+\draw[dep] (u1) -- (u2);
+\node[stereo, anchor=west] at (8.10,-2.45) {$\ll$include$\gg$};
+
+\draw[dep] (u6) -- (u5);
+\node[stereo, anchor=west] at (8.10,-8.45) {$\ll$include$\gg$};
+
+\draw[dep] (u7) -- (u6);
+\node[stereo, anchor=west] at (8.10,-9.95) {$\ll$extend$\gg$};
+
+% ---------- ліві дійові особи ----------
+\pic at (1.70,-4.60) {actor};
+\node[alabel] at (1.70,-6.30) {Оператор\\мережі};
+\draw[assoc] (2.05,-4.85) -- (u3.west);
+\draw[assoc] (2.05,-5.25) -- (u4.west);
+
+\pic at (1.70,-11.60) {actor};
+\node[alabel] at (1.70,-13.30) {Агроном-\\технолог};
+\draw[assoc] (2.02,-12.00) -- (u8.west);
+\draw[assoc] (2.02,-12.00) -- (u9.west);
+
+\pic at (1.70,-15.90) {actor};
+\node[alabel] at (1.70,-17.60) {Науковець-\\дослідник};
+\draw[gener] (1.70,-15.71) -- (1.70,-13.95);
+
+% ---------- праві дійові особи ----------
+\pic at (14.20,-1.30) {actor};
+\node[alabel] at (14.20,-3.00) {IoT-вузол};
+\draw[assoc] (13.85,-1.70) -- (u1.east);
+
+\pic at (14.20,-8.80) {actor};
+\node[alabel] at (14.20,-10.50) {Розв'язувач\\NanoSurface};
+\draw[assoc] (13.85,-9.20) -- (u6.east);
+
+\pic at (14.20,-11.80) {actor};
+\node[alabel] at (14.20,-13.50) {Служба\\метеопрогнозу};
+\draw[assoc] (13.85,-12.20) -- (u8.east);
+
+\end{tikzpicture}
+\end{document}
