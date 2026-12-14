@@ -42,12 +42,20 @@
     \vspace{1em}
 }
 
+% Перший додаток: іде одразу під заголовком «ДОДАТКИ», без розриву сторінки
+\newcommand{\appendixfirst}[2][]{%
+    \vspace{-0.5em}\phantomsection\label{#1}%
+    \addcontentsline{toc}{subsection}{#2}
+    \begin{center}\textbf{#2}\end{center}
+    \vspace{-0.5em}
+}
+
 % Заголовок окремого додатка (потрапляє до змісту)
 \newcommand{\appendixpart}[2][]{%
     \clearpage\phantomsection\label{#1}%
     \addcontentsline{toc}{subsection}{#2}
     \begin{center}\textbf{#2}\end{center}
-    \vspace{1em}
+    \vspace{-0.5em}
 }
 
 % Блок промту до ШІ-асистента (для додатків)

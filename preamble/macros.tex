@@ -12,18 +12,250 @@
     \section*{#1}
 }
 
-% Титульна сторінка
-\newcommand{\maketitlepage}[9]{%
+% Титульна сторінка кваліфікаційної роботи (додаток 9 до Положення).
+% Поля задаються через \settask{ключ}{значення} (див. sections/00_title.tex);
+% порожнє поле -> лінія для заповнення від руки.
+% Ключі: institute, department, degree, topic, course, group, specialty,
+%        studentshort, supervisorshort, reviewer, year
+
+\newcommand{\tithint}[1]{{\fontsize{8pt}{9pt}\selectfont #1}}
+
+% Рядок з підкресленням (значення — курсив), префікс друкується лише для непорожнього значення
+\newcommand{\titfilled}[2]{% #1 ключ, #2 префікс
+    \letcs\tittmp{task@#1}%
+    \ifdefempty{\tittmp}{%
+        \def\titbody{\uline{\hfill\strut}}%
+    }{%
+        \edef\titbody{\noexpand\itshape\unexpanded{#2}\unexpanded\expandafter{\tittmp}}%
+    }%
+    {\titbody}%
+}
+
+% Звичайний рядок шапки (без курсиву); порожнє значення -> лінія
+\newcommand{\titplain}[2]{%
+    \letcs\tittmp{task@#1}%
+    #2\ifdefempty{\tittmp}{\rule{8cm}{0.4pt}}{\tittmp}%
+}
+
+% Коротке поле в рядку: значення курсивом, порожнє -> лінія заданої ширини
+\newcommand{\titshort}[2]{%
+    \letcs\tittmp{task@#1}%
+    \ifdefempty{\tittmp}{\uline{\hspace{#2}\strut}}{\makebox[#2]{\itshape\uline{\hfill\tittmp\hfill\strut}}}%
+}
+
+% Рядок із підкресленням на всю ширину; значення — курсив (перенесення рядків підтримується)
+\newcommand{\titulw}[1]{%
+    \letcs\tittmp{task@#1}%
+    \ifdefempty{\tittmp}{%
+        \def\titbody{\uline{\hspace{3cm}\strut}}%
+    }{%
+        \edef\titbody{\noexpand\itshape\noexpand\uline{\unexpanded\expandafter{\tittmp}\noexpand\strut}}%
+    }%
+    {\titbody}%
+}
+% Те саме, але підкреслення тягнеться до правого краю на всіх рядках (абзац вирівнюється по ширині)
+\newcommand{\titulf}[1]{%
+    \letcs\tittmp{task@#1}%
+    \ifdefempty{\tittmp}{%
+        \def\titbody{\uline{\hspace{3cm}\hfill\strut}}%
+    }{%
+        \edef\titbody{\noexpand\itshape\noexpand\uline{\unexpanded\expandafter{\tittmp}\noexpand\hfill\noexpand\strut}}%
+    }%
+    {\titbody}%
+}
+\newcommand{\titul}[1]{%
+    \letcs\tittmp{task@#1}%
+    \ifdefempty{\tittmp}{%
+        \def\titbody{\uline{\hfill\strut}}%
+    }{%
+        \edef\titbody{\noexpand\itshape\noexpand\uline{\noexpand\hfill\unexpanded\expandafter{\tittmp}\noexpand\hfill\noexpand\strut}}%
+    }%
+    {\titbody}%
+}
+
+% Центрований рядок + підказка під ним
+\newcommand{\titcenter}[4]{% #1 ключ, #2 префікс, #3 підказка, #4 ширина
+    \begin{center}
+    \parbox{#4}{\centering\setstretch{1}\titfilled{#1}{#2}\par\vspace{-0.2em}\tithint{#3}}
+    \end{center}
+}
+
+% Рядок правого блоку: підпис + лінія + підказка
+\newcommand{\titright}[4]{% #1 підпис, #2 ключ, #3 підказка, #4 ширина підпису
+    \noindent\makebox[#4][l]{#1}\parbox[t]{\dimexpr\linewidth-#4}{\centering\setstretch{1}\titul{#2}\par\vspace{-0.2em}\tithint{#3}}\par
+}
+% Повноширокий рядок із підказкою
+\newcommand{\titfull}[3]{% #1 ключ, #2 підказка, #3 ширина
+    \noindent\parbox{#3}{\centering\setstretch{1}\titul{#1}\par\vspace{-0.2em}\tithint{#2}}\par
+}
+
+\newcommand{\maketitlepage}{%
     \begin{titlepage}
     \thispagestyle{empty}
+    \setstretch{1.4}
     \begin{center}
-    \MakeUppercase{\textbf{#1}}\\[0.5em] \textbf{#2}\\[1em] \textbf{#3}\\[8em]
-    \MakeUppercase{\textbf{#4}}\\[0em] з дисципліни «#5»\\[0em] на тему:\\[0em] «#6»
+    \MakeUppercase{\textbf{Національний університет водного господарства та природокористування}}\\
+    \titplain{institute}{Навчально-науковий інститут }\\
+    \titplain{department}{Кафедра }
     \end{center}
-    \vfill\noindent\hfill
-    \begin{tabular}{l} Виконав студент ННІКІТІ: \\ групи: #7 \\ #8 \\[1em] Науковий керівник: \\ \parbox[t]{8cm}{#9} \end{tabular}
-    \vspace{6em}\begin{center} Рівне – 2026 \end{center}
+    \vspace{5em}
+    {\centering\setstretch{1.2}
+    \textbf{\MakeUppercase{Кваліфікаційна робота}}\par
+    \letcs\tittmp{task@degree}%
+    \ifdefempty{\tittmp}{\uline{\hspace{9cm}\strut}}{{\itshape\uline{\tittmp}}}\par
+    \vspace{-0.2em}\tithint{(освітній ступінь, рівень освіти)}\par
+    \vspace{0.3em}
+    на тему:\par
+    \letcs\tittmp{task@topic}%
+    \ifdefempty{\tittmp}{\rule{0.9\linewidth}{0.4pt}\par\rule{0.9\linewidth}{0.4pt}}{\tittmp}\par}
+    \vspace{5em}
+    \hfill\begin{minipage}{12.6cm}
+    \setstretch{1.3}\raggedright
+    \noindent Виконав: здобувач~\titshort{course}{1.2cm}~курсу, групи~\titshort{group}{2.4cm}\par
+    \noindent освітньої програми (спеціальності)\par
+    \vspace{0.3em}
+    \titfull{specialty}{(код і повна назва спеціальності)}{12.6cm}
+    \vspace{0.4em}
+    \titfull{studentshort}{(прізвище та ініціали)}{12.6cm}
+    \vspace{0.4em}
+    \titright{Керівник:}{supervisorshort}{(науковий ступінь, вчене звання, прізвище та ініціали)}{2.7cm}
+    \vspace{0.4em}
+    \titright{Рецензент:}{reviewer}{(науковий ступінь, вчене звання, прізвище та ініціали)}{2.7cm}
+    \end{minipage}
+    \vfill
+    \begin{center}
+    \letcs\yeartmp{task@year}%
+    Рівне – \ifdefempty{\yeartmp}{20\rule{0.8cm}{0.4pt}}{\yeartmp}
+    \end{center}
     \end{titlepage}
+}
+
+% Рецензія на магістерську роботу (бланк).
+% Сторінка не нумерується і не входить до загальної нумерації.
+% Ключі: student, course, field, specialty, topic, revchar, revprop, revpractical,
+%        revquality, revremarks, revconclusion, revgrade, reviewer, revdate, year
+% Порожнє поле -> лінії для заповнення від руки.
+
+% Поле рецензії: підпис + значення (курсив, підкреслення до краю) або n порожніх ліній
+\newcommand{\revfield}[3]{% #1 підпис, #2 ключ, #3 к-сть ліній, якщо порожньо
+    \iftaskempty{#2}{%
+        \noindent #1~\uline{\hfill\strut}\par
+        \ifnum#3>1 \foreach\x in{2,...,#3}{\noindent\rule{\linewidth}{0.4pt}\par}\fi%
+    }{%
+        {\justifying\noindent #1~\titulf{#2}\par}%
+    }%
+    \vspace{0.45em}%
+}
+
+\newcommand{\makereviewpage}{%
+    \begingroup
+    \pagestyle{empty}
+    \setstretch{1.3}
+    \raggedright
+    {\centering\setstretch{1}
+    \textbf{Рецензія}\\[0.1em]
+    \textbf{на магістерську роботу}\par}
+    \vspace{0.3em}
+    \revfield{студента}{student}{1}
+    \revfield{курсу}{course}{1}
+    \revfield{галузь знань}{field}{1}
+    \revfield{спеціальність}{specialty}{1}
+    \revfield{Тема роботи}{topic}{2}
+    \revfield{Стисла характеристика розділів роботи}{revchar}{3}
+    \revfield{Пропозиції, внесені студентом, рівень їх наукового обґрунтування:}{revprop}{3}
+    \revfield{Практичне значення роботи}{revpractical}{3}
+    \revfield{Якість оформлення роботи}{revquality}{2}
+    \revfield{Зауваження та недоліки:}{revremarks}{2}
+    \revfield{Загальний висновок}{revconclusion}{2}
+    \revfield{Оцінка магістерської роботи}{revgrade}{1}
+    \titright{Рецензент}{reviewer}{(прізвище, ім’я, по батькові, науковий ступінь, вчене звання, посада, місце роботи)}{2.6cm}
+    \vspace{2.5em}
+    \noindent
+    \parbox[t]{0.55\linewidth}{%
+        \setstretch{1}%
+        \iftaskempty{revdate}{«\rule{1.2cm}{0.4pt}»~\rule{3cm}{0.4pt}~\gettask{year}~р.}{\textit{\gettask{revdate}}}%
+    }\hfill
+    \parbox[t]{0.35\linewidth}{\centering\setstretch{1}\rule{\linewidth}{0.4pt}\\[-0.2em]\tithint{(підпис рецензента)}}
+    \clearpage
+    \endgroup
+}
+
+% Завдання на кваліфікаційну роботу (додаток 8 до Положення).
+% Сторінка враховується в загальній нумерації, але номер не виводиться.
+% Поля задаються через \settask{ключ}{значення}; порожнє поле -> лінії для заповнення від руки.
+% Ключі: institute, department, level, specialty, program, student, topic,
+%        supervisor, order, deadline, initial, content, graphics
+
+\newcommand{\settask}[2]{\expandafter\gdef\csname task@#1\endcsname{#2}}
+\newcommand{\gettask}[1]{\csname task@#1\endcsname}
+% Значення поля: заповнене — звичайний текст, порожнє — лінія для заповнення
+% Власний текст: курсив + підкреслення (з розгортанням, щоб ulem міг переносити рядки)
+\newcommand{\taskemph}[1]{%
+    \edef\taskemphtmp{\noexpand\itshape\noexpand\uline{\csname task@#1\endcsname}}%
+    {\taskemphtmp}%
+}
+\newcommand{\taskul}[1]{%
+    \letcs\tasktmp{task@#1}%
+    \ifdefempty{\tasktmp}{\uline{\hfill\strut}}{\taskemph{#1}}%
+}
+\newcommand{\iftaskempty}[1]{\letcs\tasktmp{task@#1}\ifdefempty{\tasktmp}}
+\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate}{%
+    \settask{\k}{}%
+}
+
+\newcommand{\taskhint}[1]{%
+    \begin{center}\vspace{-0.4em}{\fontsize{8pt}{9pt}\selectfont #1}\end{center}\vspace{-0.6em}%
+}
+
+% Однорядкове поле: підпис + значення (або порожня лінія)
+\newcommand{\taskfield}[2]{%
+    \noindent #1~\taskul{#2}\par
+}
+
+% Багаторядкове поле: заголовок; значення або n порожніх ліній
+\newcommand{\taskblock}[3]{%
+    \iftaskempty{#2}{%
+        \noindent #1\par
+        \foreach\x in{1,...,#3}{\noindent\rule{\linewidth}{0.4pt}\par}%
+    }{%
+        \noindent #1~\taskemph{#2}\par
+    }%
+}
+
+\newcommand{\maketaskpage}{%
+    \begingroup
+    \pagestyle{empty}
+    \setstretch{1.25}
+    \raggedright
+    \begin{center}
+    \MakeUppercase{Національний університет водного господарства та природокористування}
+    \end{center}
+    \taskfield{Навчально-науковий інститут:}{institute}
+    \taskfield{Кафедра:}{department}
+    \taskfield{Рівень освіти:}{level}
+    \taskfield{Спеціальність:}{specialty}
+    \taskfield{Освітня програма:}{program}
+    \vspace{1.5em}
+    \begin{center}
+    {\large\bfseries З~А~В~Д~А~Н~Н~Я}\\[0.3em]
+    {\small\bfseries\MakeUppercase{для кваліфікаційної роботи здобувача}}
+    \end{center}
+    \noindent\uline{\hfill\gettask{student}\hfill\strut}\par
+    \vspace{0.7em}
+    \taskblock{1. Тема роботи:}{topic}{3}
+    \taskfield{керівник роботи:}{supervisor}
+    \noindent затверджені наказом університету
+    \iftaskempty{order}{від «\rule{0.8cm}{0.4pt}»~\rule{2cm}{0.4pt}~20\rule{0.8cm}{0.4pt}~року №~\rule{1.4cm}{0.4pt}}{\taskemph{order}}\par
+    \vspace{0.7em}
+    \taskfield{2. Строк подання здобувачем роботи:}{deadline}
+    \vspace{0.7em}
+    \taskblock{3. Вихідні дані до роботи:}{initial}{4}
+    \vspace{0.7em}
+    \taskblock{4. Зміст розрахунково-пояснювальної записки (перелік питань, які потрібно розробити):}{content}{5}
+    \vspace{0.7em}
+    \taskblock{5. Перелік графічного матеріалу (з точним зазначенням обов’язкових креслень):}{graphics}{4}
+    \clearpage
+    \endgroup
 }
 
 % Оформлення рисунків

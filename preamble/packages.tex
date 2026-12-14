@@ -17,6 +17,9 @@
 \usepackage{caption}
 \usepackage{color}
 \usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{pgffor}
+\usepackage{etoolbox}
 
 \setmainfont{Times New Roman}
 
@@ -24,4 +27,8 @@
 \exhyphenpenalty=10000
 \sloppy
 % Моноширинний шрифт з підтримкою кирилиці (для лістингів та промтів у додатках)
-\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\IfFontExistsTF{DejaVu Sans Mono}{%
+    \setmonofont{DejaVu Sans Mono}[Scale=0.85]%
+}{%
+    \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.95]}{\setmonofont{Courier New}}%
+}
