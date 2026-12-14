@@ -98,7 +98,15 @@
     \titplain{institute}{Навчально-науковий інститут }\\
     \titplain{department}{Кафедра }
     \end{center}
-    \vspace{5em}
+    \vspace{1.5em}
+    \hfill\begin{minipage}{9.5cm}
+    \setstretch{1.2}\raggedleft
+    «До захисту допущена»\par
+    в.~о. зав. кафедри \letcs\tittmp{task@department}\ifdefempty{\tittmp}{\rule{4cm}{0.4pt}}{\tittmp}\par
+    \letcs\tittmp{task@headname}\ifdefempty{\tittmp}{\rule{5cm}{0.4pt}}{\textit{\tittmp}}\par
+    \iftaskempty{headdate}{«\rule{1cm}{0.4pt}»~\rule{3cm}{0.4pt}~\gettask{year}~р.}{\textit{\gettask{headdate}}}\par
+    \end{minipage}\par
+    \vspace{3em}
     {\centering\setstretch{1.2}
     \textbf{\MakeUppercase{Кваліфікаційна робота}}\par
     \letcs\tittmp{task@degree}%
@@ -199,7 +207,7 @@
     \ifdefempty{\tasktmp}{\uline{\hfill\strut}}{\taskemph{#1}}%
 }
 \newcommand{\iftaskempty}[1]{\letcs\tasktmp{task@#1}\ifdefempty{\tasktmp}}
-\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate}{%
+\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate,headname,headdate}{%
     \settask{\k}{}%
 }
 
