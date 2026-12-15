@@ -194,7 +194,7 @@
 % Сторінка враховується в загальній нумерації, але номер не виводиться.
 % Поля задаються через \settask{ключ}{значення}; порожнє поле -> лінії для заповнення від руки.
 % Ключі: institute, department, level, specialty, program, student, topic,
-%        supervisor, order, deadline, initial, content, graphics
+%        scisupervisor, supervisor, order, deadline, initial, content, graphics
 
 \newcommand{\settask}[2]{\expandafter\gdef\csname task@#1\endcsname{#2}}
 \newcommand{\gettask}[1]{\csname task@#1\endcsname}
@@ -209,7 +209,7 @@
     \ifdefempty{\tasktmp}{\uline{\hfill\strut}}{\taskemph{#1}}%
 }
 \newcommand{\iftaskempty}[1]{\letcs\tasktmp{task@#1}\ifdefempty{\tasktmp}}
-\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,scisupervisorshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate,headname,headdate}{%
+\foreach \k in {institute,department,level,specialty,program,student,topic,scisupervisor,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,scisupervisorshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate,headname,headdate}{%
     \settask{\k}{}%
 }
 
@@ -254,6 +254,7 @@
     \vspace{0.7em}
     \taskblock{1. Тема роботи:}{topic}{3}
     \taskfield{керівник роботи:}{supervisor}
+    \taskfield{науковий керівник:}{scisupervisor}
     \noindent затверджені наказом університету
     \iftaskempty{order}{від «\rule{0.8cm}{0.4pt}»~\rule{2cm}{0.4pt}~20\rule{0.8cm}{0.4pt}~року №~\rule{1.4cm}{0.4pt}}{\taskemph{order}}\par
     \vspace{0.7em}
