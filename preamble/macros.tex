@@ -16,7 +16,7 @@
 % Поля задаються через \settask{ключ}{значення} (див. sections/00_title.tex);
 % порожнє поле -> лінія для заповнення від руки.
 % Ключі: institute, department, degree, topic, course, group, specialty,
-%        studentshort, supervisorshort, reviewer, year
+%        studentshort, scisupervisorshort, supervisorshort, reviewer, year
 
 \newcommand{\tithint}[1]{{\fontsize{8pt}{9pt}\selectfont #1}}
 
@@ -116,7 +116,7 @@
     на тему:\par
     \letcs\tittmp{task@topic}%
     \ifdefempty{\tittmp}{\rule{0.9\linewidth}{0.4pt}\par\rule{0.9\linewidth}{0.4pt}}{\tittmp}\par}
-    \vspace{5em}
+    \vspace{2em}
     \hfill\begin{minipage}{12.6cm}
     \setstretch{1.3}\raggedright
     \noindent Виконав: здобувач~\titshort{course}{1.2cm}~курсу, групи~\titshort{group}{2.4cm}\par
@@ -126,9 +126,11 @@
     \vspace{0.4em}
     \titfull{studentshort}{(прізвище та ініціали)}{12.6cm}
     \vspace{0.4em}
-    \titright{Керівник:}{supervisorshort}{(науковий ступінь, вчене звання, прізвище та ініціали)}{2.7cm}
+    \titright{Керівник:}{supervisorshort}{(науковий ступінь, вчене звання, прізвище та ініціали)}{4.7cm}
     \vspace{0.4em}
-    \titright{Рецензент:}{reviewer}{(науковий ступінь, вчене звання, прізвище та ініціали)}{2.7cm}
+    \titright{Науковий керівник:}{scisupervisorshort}{(науковий ступінь, вчене звання, прізвище та ініціали)}{4.7cm}
+    \vspace{0.4em}
+    \titright{Рецензент:}{reviewer}{(науковий ступінь, вчене звання, прізвище та ініціали)}{4.7cm}
     \end{minipage}
     \vfill
     \begin{center}
@@ -207,7 +209,7 @@
     \ifdefempty{\tasktmp}{\uline{\hfill\strut}}{\taskemph{#1}}%
 }
 \newcommand{\iftaskempty}[1]{\letcs\tasktmp{task@#1}\ifdefempty{\tasktmp}}
-\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate,headname,headdate}{%
+\foreach \k in {institute,department,level,specialty,program,student,topic,supervisor,order,deadline,initial,content,graphics,degree,course,group,studentshort,scisupervisorshort,supervisorshort,reviewer,year,field,revchar,revprop,revpractical,revquality,revremarks,revconclusion,revgrade,revdate,headname,headdate}{%
     \settask{\k}{}%
 }
 
